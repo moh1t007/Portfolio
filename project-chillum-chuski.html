@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chillum Chuski - Brand Identity | Mohit Agarwal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&family=Archivo+Black&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #FF0033;
+            --deep-black: #0d0d0d;
+            --dark-red: #8B0000;
+            --neon-red: #FF1744;
+            --off-white: #f0f0f0;
+            --charcoal: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--deep-black);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid var(--blood-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            text-decoration: none;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: var(--off-white);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .back-button::before {
+            content: '← ';
+            color: var(--blood-red);
+        }
+
+        .back-button:hover {
+            color: var(--blood-red);
+        }
+
+        /* Hero */
+        .project-hero {
+            padding: 12rem 4rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-category {
+            font-size: 1rem;
+            color: var(--blood-red);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            text-shadow: 
+                3px 3px 0 var(--blood-red),
+                6px 6px 0 var(--dark-red);
+        }
+
+        .project-description {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+
+        .meta-item {
+            text-align: left;
+        }
+
+        .meta-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            color: var(--blood-red);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Featured Image */
+        .featured-image {
+            width: 100%;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 4rem;
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 4rem;
+            color: var(--blood-red);
+            opacity: 0.4;
+        }
+
+        /* Content Sections */
+        .content-section {
+            max-width: 900px;
+            margin: 6rem auto;
+            padding: 0 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--blood-red);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Challenge/Solution/Results Boxes */
+        .info-box {
+            padding: 3rem;
+            background: var(--charcoal);
+            border-left: 5px solid var(--blood-red);
+            margin: 3rem 0;
+        }
+
+        .info-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--blood-red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .info-box p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            opacity: 0.9;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .info-box li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--blood-red);
+        }
+
+        /* Process Grid */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .process-step {
+            padding: 2rem;
+            background: var(--charcoal);
+            border: 2px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+            text-align: center;
+        }
+
+        .step-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--blood-red);
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: var(--off-white);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--blood-red);
+            opacity: 0.4;
+        }
+
+        /* Next Project */
+        .next-project {
+            padding: 6rem 4rem;
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: var(--blood-red);
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .next-link {
+            display: inline-block;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--off-white);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-shadow: 
+                2px 2px 0 var(--blood-red),
+                4px 4px 0 var(--dark-red);
+        }
+
+        .next-link:hover {
+            color: var(--blood-red);
+            text-shadow: 
+                0 0 20px rgba(255, 0, 51, 0.8),
+                0 0 40px rgba(255, 0, 51, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--charcoal);
+            color: var(--off-white);
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .project-hero {
+                padding: 10rem 2rem 3rem;
+            }
+
+            .project-title {
+                font-size: 3rem;
+            }
+
+            .featured-image,
+            .content-section {
+                padding: 0 2rem;
+            }
+
+            .process-grid,
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .next-project {
+                padding: 4rem 2rem;
+            }
+
+            .next-link {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">MOHIT</a>
+        <a href="index.html" class="back-button">Back to Work</a>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="project-category">Brand Identity</div>
+        <h1 class="project-title">CHILLUM CHUSKI</h1>
+        <p class="project-description">
+            Complete brand identity system for a desi-modern chai café merging traditional chai culture 
+            with contemporary design aesthetics
+        </p>
+
+        <div class="project-meta">
+            <div class="meta-item">
+                <div class="meta-label">Role</div>
+                <div class="meta-value">Brand Designer</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Timeline</div>
+                <div class="meta-value">Freelance Project</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Deliverables</div>
+                <div class="meta-value">Logo, Mascot, Packaging</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Image -->
+    <div class="featured-image">
+        <div class="image-container">
+            HERO IMAGE
+        </div>
+    </div>
+
+    <!-- Challenge -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE CHALLENGE</h3>
+            <p>
+                Create a brand identity that bridges the gap between traditional Indian chai culture and 
+                modern café aesthetics. The brand needed to feel authentic to Indian roots while appealing 
+                to contemporary urban audiences who value both heritage and modernity.
+            </p>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="content-section">
+        <h2 class="section-title">DESIGN PROCESS</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h3 class="step-title">Research</h3>
+                <p class="step-desc">Market analysis, competitor study, cultural exploration</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h3 class="step-title">Concept</h3>
+                <p class="step-desc">Brand positioning, mood boards, visual direction</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h3 class="step-title">Design</h3>
+                <p class="step-desc">Logo iterations, mascot development, color palette</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <h3 class="step-title">Delivery</h3>
+                <p class="step-desc">Brand guidelines, packaging design, asset library</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE SOLUTION</h3>
+            <p style="margin-bottom: 1.5rem;">
+                Developed a comprehensive brand identity system that celebrates Indian chai culture through:
+            </p>
+            <ul>
+                <li>Custom wordmark combining traditional calligraphy with modern typography</li>
+                <li>Mascot design representing the warmth and friendliness of chai culture</li>
+                <li>Color palette inspired by chai ingredients - cardamom green, ginger beige, masala brown</li>
+                <li>Packaging design system for cups, sleeves, and takeaway containers</li>
+                <li>Horizontal lockup variations for different brand touchpoints</li>
+                <li>Production-ready assets across all brand applications</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section class="content-section">
+        <h2 class="section-title">DELIVERABLES</h2>
+        <div class="image-gallery">
+            <div class="gallery-item">LOGO</div>
+            <div class="gallery-item">MASCOT</div>
+            <div class="gallery-item">PACKAGING</div>
+            <div class="gallery-item">WORDMARK</div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE IMPACT</h3>
+            <p>
+                Created a distinctive brand identity that successfully positions Chillum Chuski as a modern 
+                destination for authentic chai experiences. The visual system is scalable, memorable, and 
+                perfectly balances cultural authenticity with contemporary appeal. All assets delivered 
+                production-ready for immediate implementation across physical and digital touchpoints.
+            </p>
+        </div>
+    </section>
+
+    <!-- Next Project -->
+    <section class="next-project">
+        <div class="next-title">Next Project</div>
+        <a href="project-homvery.html" class="next-link">HOMVERY →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MOHIT // LEGENDARY DESIGNS // ALL VICTORIES RESERVED</p>
+    </footer>
+</body>
+</html>

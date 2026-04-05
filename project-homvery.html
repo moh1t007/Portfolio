@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homvery - Social Media System | Mohit Agarwal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&family=Archivo+Black&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #FF0033;
+            --deep-black: #0d0d0d;
+            --dark-red: #8B0000;
+            --neon-red: #FF1744;
+            --off-white: #f0f0f0;
+            --charcoal: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--deep-black);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid var(--blood-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            text-decoration: none;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: var(--off-white);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .back-button::before {
+            content: '← ';
+            color: var(--blood-red);
+        }
+
+        .back-button:hover {
+            color: var(--blood-red);
+        }
+
+        /* Hero */
+        .project-hero {
+            padding: 12rem 4rem 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-category {
+            font-size: 1rem;
+            color: var(--blood-red);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            text-shadow: 
+                3px 3px 0 var(--blood-red),
+                6px 6px 0 var(--dark-red);
+        }
+
+        .project-description {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+
+        .meta-item {
+            text-align: left;
+        }
+
+        .meta-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            color: var(--blood-red);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Featured Image */
+        .featured-image {
+            width: 100%;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 4rem;
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 4rem;
+            color: var(--blood-red);
+            opacity: 0.4;
+        }
+
+        /* Content Sections */
+        .content-section {
+            max-width: 900px;
+            margin: 6rem auto;
+            padding: 0 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--blood-red);
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            padding: 3rem;
+            background: var(--charcoal);
+            border-left: 5px solid var(--blood-red);
+            margin: 3rem 0;
+        }
+
+        .info-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--blood-red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .info-box p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            opacity: 0.9;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .info-box li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--blood-red);
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            color: var(--blood-red);
+            opacity: 0.4;
+        }
+
+        /* Next Project */
+        .next-project {
+            padding: 6rem 4rem;
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            color: var(--blood-red);
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .next-link {
+            display: inline-block;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--off-white);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-shadow: 
+                2px 2px 0 var(--blood-red),
+                4px 4px 0 var(--dark-red);
+        }
+
+        .next-link:hover {
+            color: var(--blood-red);
+            text-shadow: 
+                0 0 20px rgba(255, 0, 51, 0.8),
+                0 0 40px rgba(255, 0, 51, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--charcoal);
+            color: var(--off-white);
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .project-hero {
+                padding: 10rem 2rem 3rem;
+            }
+
+            .project-title {
+                font-size: 3rem;
+            }
+
+            .featured-image,
+            .content-section {
+                padding: 0 2rem;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .next-project {
+                padding: 4rem 2rem;
+            }
+
+            .next-link {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">MOHIT</a>
+        <a href="index.html" class="back-button">Back to Work</a>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="project-category">Graphic Design · Social Media</div>
+        <h1 class="project-title">HOMVERY</h1>
+        <p class="project-description">
+            Foundational social media template system and viral marketing campaign for a home-services startup
+        </p>
+
+        <div class="project-meta">
+            <div class="meta-item">
+                <div class="meta-label">Role</div>
+                <div class="meta-value">Head of Graphics</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Timeline</div>
+                <div class="meta-value">2022 - 2023</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Deliverables</div>
+                <div class="meta-value">Templates, Campaign, Guidelines</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Image -->
+    <div class="featured-image">
+        <div class="image-container">
+            HERO IMAGE
+        </div>
+    </div>
+
+    <!-- Challenge -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE CHALLENGE</h3>
+            <p>
+                Homvery was launching as a new home-services platform in a competitive market. They needed a 
+                cohesive visual identity system that could scale across multiple service categories while 
+                maintaining brand consistency. The challenge was to create a template library flexible enough 
+                for diverse services yet distinctive enough to build brand recognition.
+            </p>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE SOLUTION</h3>
+            <p style="margin-bottom: 1.5rem;">
+                As Head of Graphics, I built Homvery's complete visual foundation from ground zero:
+            </p>
+            <ul>
+                <li>Designed scalable social media template system for all service categories</li>
+                <li>Established visual standards: color palette, typography hierarchy, logo placement rules</li>
+                <li>Created modular grid system allowing for flexible content while maintaining brand unity</li>
+                <li>Developed #HomveryHaiNa campaign with full creative ownership</li>
+                <li>Built brand-consistent library covering plumbing, electrical, cleaning, repairs, and more</li>
+                <li>Delivered comprehensive design guidelines for team execution</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Campaign Highlight -->
+    <section class="content-section">
+        <h2 class="section-title">#HOMVERYHAINA CAMPAIGN</h2>
+        <p class="section-text">
+            Conceptualized and executed the #HomveryHaiNa marketing campaign as the brand's signature voice. 
+            The campaign leveraged relatable home-service pain points with a conversational, question-based 
+            approach that resonated with the target audience. From brand concept to final deliverables, 
+            I owned the entire creative process.
+        </p>
+    </section>
+
+    <!-- Template Gallery -->
+    <section class="content-section">
+        <h2 class="section-title">TEMPLATE SYSTEM</h2>
+        <div class="image-gallery">
+            <div class="gallery-item">TEMPLATE 1</div>
+            <div class="gallery-item">TEMPLATE 2</div>
+            <div class="gallery-item">TEMPLATE 3</div>
+            <div class="gallery-item">TEMPLATE 4</div>
+            <div class="gallery-item">CAMPAIGN</div>
+            <div class="gallery-item">GUIDELINES</div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="content-section">
+        <div class="info-box">
+            <h3>THE IMPACT</h3>
+            <p>
+                Created a complete visual infrastructure that enabled Homvery to launch with a professional, 
+                recognizable brand presence. The template system empowered the team to produce high-quality 
+                content efficiently across all service categories while maintaining brand consistency. The 
+                #HomveryHaiNa campaign established a distinctive brand voice that differentiated Homvery in 
+                a crowded market, setting the foundation for their social media strategy moving forward.
+            </p>
+        </div>
+    </section>
+
+    <!-- Next Project -->
+    <section class="next-project">
+        <div class="next-title">Next Project</div>
+        <a href="project-magicdecor.html" class="next-link">MAGICDECOR →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MOHIT // LEGENDARY DESIGNS // ALL VICTORIES RESERVED</p>
+    </footer>
+</body>
+</html>

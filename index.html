@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohit Agarwal - Design Portfolio</title>
+    <meta name="description" content="Graphic Designer & UI/UX Specialist creating legendary brand identities and digital experiences. 4+ years experience, 50+ projects delivered.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&family=Archivo+Black&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #FF0033;
+            --deep-black: #0d0d0d;
+            --dark-red: #8B0000;
+            --neon-red: #FF1744;
+            --off-white: #f0f0f0;
+            --charcoal: #1a1a1a;
+            --crimson: #DC143C;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--deep-black);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Anime Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid var(--blood-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            text-decoration: none;
+        }
+
+        .logo::after {
+            content: '//';
+            position: absolute;
+            margin-left: 10px;
+            color: var(--off-white);
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--off-white);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '>';
+            position: absolute;
+            left: -20px;
+            color: var(--blood-red);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--blood-red);
+            box-shadow: 0 0 10px var(--blood-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blood-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--blood-red);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12rem 4rem 4rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 51, 0.15) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.3em;
+            color: var(--blood-red);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+        }
+
+        .hero-subtitle::before {
+            content: '[ ';
+            color: var(--off-white);
+        }
+
+        .hero-subtitle::after {
+            content: ' ]';
+            color: var(--off-white);
+        }
+
+        .hero h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            text-shadow: 
+                3px 3px 0 var(--blood-red),
+                6px 6px 0 var(--dark-red);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--off-white);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .filter-tab {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--blood-red);
+            color: var(--off-white);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--blood-red);
+            color: var(--deep-black);
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Grid */
+        .projects-container {
+            padding: 0 4rem 8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 0 100%);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 51, 0.2) 0%, transparent 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(255, 0, 51, 0.6);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.4s ease;
+            filter: grayscale(0.3);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+            filter: grayscale(0);
+        }
+
+        .project-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--deep-black) 0%, var(--charcoal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 5rem;
+            color: var(--blood-red);
+            opacity: 0.4;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(13, 13, 13, 0.98) 0%, transparent 100%);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            z-index: 2;
+            border-top: 2px solid var(--blood-red);
+        }
+
+        .project-card:hover .project-info {
+            transform: translateY(0);
+        }
+
+        .project-category {
+            font-size: 0.9rem;
+            color: var(--blood-red);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--off-white);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .project-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--charcoal);
+            color: var(--off-white);
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .logo::after {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 10rem 2rem 3rem;
+                min-height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                text-shadow: 
+                    2px 2px 0 var(--blood-red),
+                    4px 4px 0 var(--dark-red);
+            }
+
+            .filter-tabs {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .filter-tab {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .projects-container {
+                padding: 0 2rem 5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">MOHIT</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Graphic Design × UI/UX</div>
+            <h1>LEGENDARY<br>DESIGNS</h1>
+            <p class="hero-description">
+                Crafting visual experiences that dominate the competition and convert relentlessly.
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">ALL WORK</button>
+        <button class="filter-tab" data-filter="brand">BRAND IDENTITY</button>
+        <button class="filter-tab" data-filter="uiux">UI/UX DESIGN</button>
+        <button class="filter-tab" data-filter="graphic">GRAPHIC DESIGN</button>
+    </div>
+
+    <!-- Projects Grid -->
+    <section class="projects-container">
+        <div class="projects-grid">
+            <!-- Project 1: Chillum Chuski -->
+            <a href="project-chillum-chuski.html" class="project-card" data-category="brand">
+                <div class="project-placeholder">01</div>
+                <div class="project-info">
+                    <div class="project-category">Brand Identity</div>
+                    <h3 class="project-title">Chillum Chuski</h3>
+                    <p class="project-description">Complete brand identity system for a desi-modern chai café</p>
+                </div>
+            </a>
+
+            <!-- Project 2: Homvery Template System -->
+            <a href="project-homvery.html" class="project-card" data-category="graphic">
+                <div class="project-placeholder">02</div>
+                <div class="project-info">
+                    <div class="project-category">Graphic Design</div>
+                    <h3 class="project-title">Homvery</h3>
+                    <p class="project-description">Social media template system & #HomveryHaiNa campaign</p>
+                </div>
+            </a>
+
+            <!-- Project 3: MagicDecor Campaign -->
+            <a href="project-magicdecor.html" class="project-card" data-category="graphic">
+                <div class="project-placeholder">03</div>
+                <div class="project-info">
+                    <div class="project-category">Graphic Design</div>
+                    <h3 class="project-title">MagicDecor</h3>
+                    <p class="project-description">6-part Instagram carousel campaign communicating full customer journey</p>
+                </div>
+            </a>
+
+            <!-- Project 4: UI/UX Project -->
+            <a href="project-mobile-app.html" class="project-card" data-category="uiux">
+                <div class="project-placeholder">04</div>
+                <div class="project-info">
+                    <div class="project-category">UI/UX Design</div>
+                    <h3 class="project-title">Mobile App UI</h3>
+                    <p class="project-description">User-centered interface design for mobile application</p>
+                </div>
+            </a>
+
+            <!-- Project 5: Website Redesign -->
+            <a href="project-website.html" class="project-card" data-category="uiux">
+                <div class="project-placeholder">05</div>
+                <div class="project-info">
+                    <div class="project-category">UI/UX Design</div>
+                    <h3 class="project-title">Website Redesign</h3>
+                    <p class="project-description">Complete UX overhaul for enhanced user experience</p>
+                </div>
+            </a>
+
+            <!-- Project 6: Visual Campaign -->
+            <a href="project-campaign.html" class="project-card" data-category="graphic">
+                <div class="project-placeholder">06</div>
+                <div class="project-info">
+                    <div class="project-category">Graphic Design</div>
+                    <h3 class="project-title">Marketing Campaign</h3>
+                    <p class="project-description">Multi-channel visual campaign with high conversion impact</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MOHIT // LEGENDARY DESIGNS // ALL VICTORIES RESERVED</p>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+
+                const filter = tab.dataset.filter;
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

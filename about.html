@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Mohit Agarwal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Russo+One&family=Archivo+Black&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #FF0033;
+            --deep-black: #0d0d0d;
+            --dark-red: #8B0000;
+            --neon-red: #FF1744;
+            --off-white: #f0f0f0;
+            --charcoal: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--deep-black);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation - Same as index */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid var(--blood-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px rgba(255, 0, 51, 0.5);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--off-white);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blood-red);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--blood-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Content Container */
+        .content {
+            padding: 12rem 4rem 8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 3rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            text-shadow: 
+                2px 2px 0 var(--blood-red),
+                4px 4px 0 var(--dark-red);
+        }
+
+        .section-title::before {
+            content: '//';
+            position: absolute;
+            left: 3rem;
+            color: var(--blood-red);
+            font-size: 0.7em;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--off-white);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            padding: 2.5rem 2rem;
+            background: var(--charcoal);
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--blood-red);
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            margin-bottom: 6rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            padding: 2.5rem 2rem;
+            background: var(--charcoal);
+            border-left: 4px solid var(--blood-red);
+        }
+
+        .skill-category h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--blood-red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 0, 51, 0.2);
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--blood-red);
+            box-shadow: 0 0 10px var(--blood-red);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--blood-red);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 0 0 15px var(--blood-red);
+        }
+
+        .timeline-date {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            color: var(--blood-red);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--off-white);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .timeline-company {
+            font-size: 1.1rem;
+            color: var(--off-white);
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--blood-red);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: var(--blood-red);
+            color: var(--deep-black);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            border: 3px solid var(--blood-red);
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+        }
+
+        .cta-button:hover {
+            background: var(--deep-black);
+            color: var(--blood-red);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--charcoal);
+            color: var(--off-white);
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .content {
+                padding: 10rem 2rem 5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title::before {
+                left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">MOHIT</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Work</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Content -->
+    <div class="content">
+        <h1 class="section-title">ABOUT ME</h1>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I'm a designer who believes great design is a weapon—it cuts through the noise 
+                    and commands attention. With dual mastery in graphic design and UI/UX, I craft 
+                    visual identities and digital products that don't just exist—they conquer.
+                </p>
+                <p>
+                    My background in Metallurgical & Materials Engineering (B.Tech, VSSUT 2024) gives 
+                    me a unique edge—I understand systems, processes, and precision. I bring that same 
+                    technical rigor to design, whether I'm building brand identities or engineering 
+                    user interfaces.
+                </p>
+                <p>
+                    From growing Instagram followings to launching campaigns that reach 10,000+ clients, 
+                    I deliver results that matter. Every project is a battle where creativity meets 
+                    strategy—and I deliver victory.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Projects Dominated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Clients Conquered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label">Years of Power</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Victory Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills-section">
+            <h2 class="section-title">POWER ARSENAL</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Design Tools</h3>
+                    <ul class="skill-list">
+                        <li>Adobe Photoshop</li>
+                        <li>Adobe Illustrator</li>
+                        <li>Adobe InDesign</li>
+                        <li>Adobe XD</li>
+                        <li>Figma</li>
+                        <li>After Effects</li>
+                        <li>Premiere Pro</li>
+                        <li>Canva</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Design Skills</h3>
+                    <ul class="skill-list">
+                        <li>Brand Identity</li>
+                        <li>Campaign Design</li>
+                        <li>Typography</li>
+                        <li>Visual Hierarchy</li>
+                        <li>UI/UX Foundations</li>
+                        <li>Social Media Design</li>
+                        <li>Motion Graphics</li>
+                        <li>Illustration</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li>Autodesk Fusion 360</li>
+                        <li>Materials Science</li>
+                        <li>Project Management</li>
+                        <li>Client Communication</li>
+                        <li>Team Leadership</li>
+                        <li>Multitasking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="experience-section">
+            <h2 class="section-title">BATTLE HISTORY</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">JUN 2024 - OCT 2025</div>
+                    <h3 class="timeline-title">Technical Design Consultant</h3>
+                    <div class="timeline-company">MagicDecor · Bhubaneswar</div>
+                    <p class="timeline-description">
+                        Designed custom wallpaper patterns and end-to-end marketing campaigns. 
+                        Created 6-part Instagram carousel campaign communicating full customer journey. 
+                        Grew Instagram following significantly through strategic content and design.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 - 2023</div>
+                    <h3 class="timeline-title">Head of Graphics</h3>
+                    <div class="timeline-company">Homvery · Bhubaneswar</div>
+                    <p class="timeline-description">
+                        Built foundational social media template system for home-services startup. 
+                        Conceptualized and launched #HomveryHaiNa marketing campaign with full creative 
+                        ownership. Established visual standards: color palette, typography, and grid system.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">DEC 2021 - MAY 2024</div>
+                    <h3 class="timeline-title">Freelance Graphic Designer</h3>
+                    <div class="timeline-company">Self-employed · Remote</div>
+                    <p class="timeline-description">
+                        Delivered brand identity, illustration, and marketing design for clients across 
+                        India and internationally. Notable work includes complete brand identity for 
+                        Chillum Chuski café. Built proficiency across diverse design styles.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">JUN 2023 - AUG 2023</div>
+                    <h3 class="timeline-title">Research Intern</h3>
+                    <div class="timeline-company">DRDO Advanced Systems Lab · Hyderabad</div>
+                    <p class="timeline-description">
+                        Worked in Composite Product Development Centre (CPDC). Gained hands-on exposure 
+                        to advanced composite materials and R&D processes.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2 class="section-title">READY TO DOMINATE?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Let's forge something legendary together.
+            </p>
+            <a href="contact.html" class="cta-button">UNLEASH THE POWER</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MOHIT // LEGENDARY DESIGNS // ALL VICTORIES RESERVED</p>
+    </footer>
+</body>
+</html>
